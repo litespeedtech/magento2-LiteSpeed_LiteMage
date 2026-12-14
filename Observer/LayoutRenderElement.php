@@ -56,7 +56,10 @@ class LayoutRenderElement implements \Magento\Framework\Event\ObserverInterface
             $cacheTags = ' cache-tag="' . $this->escapeAttribute(implode(',', $tags)) . '"';
         }
 
-        $uri = sprintf('<esi:include src="%s"%s cache-control="no-vary,%s"/>',
+        // ESI honors vary (public and private), matching the ESI response's
+        // X-LiteSpeed-Cache-Control. LSWS looks a fragment up by this tag and
+        // stores it by the response header, so the two must use the same vary.
+        $uri = sprintf('<esi:include src="%s"%s cache-control="%s"/>',
                        $this->escapeAttribute($url),
                        $cacheTags,
                        $this->escapeAttribute($access));

@@ -496,7 +496,7 @@ class CacheControl
     public function checkCacheVary()
     {
         if ($this->_isEsiRequest) {
-            return false; // esi_include has no-vary set
+            return false; // ESI requests must never set or clear vary cookies
         }
         // check custvary first
         $rawdata = $varyString = '';
