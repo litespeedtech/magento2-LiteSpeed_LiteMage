@@ -11,7 +11,7 @@
         "magento/module-inventory-sales": "Required only for the \"Only purge the product when out of stock\" option."
     },
     "type": "magento2-module",
-    "version": "2.2.7",
+    "version": "2.2.8",
     "license": [
         "OSL-3.0",
         "AFL-3.0"
